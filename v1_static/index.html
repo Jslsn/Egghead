@@ -20,7 +20,7 @@
             position: relative;
             min-height: 100vh;
             padding: 14vh 0 12vh;
-            overflow: hidden;
+            overflow: hidden; /* clips the background as it drifts */
         }
 
         .bg {
@@ -42,6 +42,7 @@
         }
         .bg::before { top: 0;    background-image: url('background.jpg');  background-position: center bottom; }
         .bg::after  { bottom: 0; background-image: url('background2.jpg'); background-position: center top; }
+
 
         .bg img { position: absolute; height: auto; }
         .gear5     { left: 3%;  top: 52%; width: clamp(110px, 20vw, 320px); }
@@ -65,7 +66,7 @@
 
         .showcase {
             display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 256px) minmax(0, 1fr);
             align-items: center;
             justify-items: center;
             gap: 1rem;
@@ -76,24 +77,25 @@
             grid-column: 2;
             grid-row: 1 / span 2;
             display: block;
-            width: min(256px, 100%);
+            width: 100%;
+            max-width: 256px;
             aspect-ratio: 256 / 356;
             object-fit: cover;
             border-radius: 6px;
         }
 
-        .badge { width: min(120px, 100%); }
-        .badge-cka { grid-column: 1; grid-row: 1; }
-        .badge-saa { grid-column: 1; grid-row: 2; }
-        .badge-tfa { grid-column: 3; grid-row: 1; }
+        .badge { width: 100%; max-width: 10px; }
+        .badge-cka { grid-column: 3; grid-row: 1; }
+        .badge-tfa { grid-column: 1; grid-row: 2; }
+        .badge-saa { grid-column: 1; grid-row: 1; }
         .badge-ace { grid-column: 3; grid-row: 2; }
 
         @media (max-width: 600px) {
-            .showcase { grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+            .showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
             .headshot { grid-column: 1 / -1; grid-row: 1; }
             .badge-cka { grid-column: 1; grid-row: 2; }
-            .badge-saa { grid-column: 2; grid-row: 2; }
-            .badge-tfa { grid-column: 3; grid-row: 2; }
+            .badge-tfa { grid-column: 2; grid-row: 2; }
+            .badge-saa { grid-column: 3; grid-row: 2; }
             .badge-ace { grid-column: 4; grid-row: 2; }
         }
 
@@ -140,11 +142,10 @@
                 <a href="https://uk.linkedin.com/in/jordan-layne-60745b175">LinkedIn</a>
                 <a href="https://medium.com/@jordan.s.layne">Medium</a>
                 <a href="https://github.com/Jslsn">Personal GitHub</a>
-                <a href="https://www.youtube.com/@livinlayme9858/featured">YouTube (Nothing work related)</a>
+                <a href="https://www.youtube.com/@livinlayme9858/featured">Youtube (Nothing work related)</a>
                 <a href="https://www.goodreads.com/user/show/116790759-jordan-layne">GoodReads (Nothing work related)</a>
             </div>
         </main>
-
 
     </div>
 
