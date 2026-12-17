@@ -1,118 +1,169 @@
 <!DOCTYPE html>
-<html>
-    <style> 
-        body {
-        margin: 0;
-        }
-
-        .parallax {
-        height: 100vh;
-        overflow-x: hidden;
-
-        perspective: 1px;
-        }
-
-        .parallax-layer {
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        }
-
-        .layer1 {
-        transform: translateZ(-1.5px) scale(2.6);
-        }
-
-        .layer2 {
-        transform: translateZ(0px) scale(1);
-        }
-
-        div {
-        font-size: 50px;
-        text-align: center;
-        }
-
-        .parallax-layer.layer1 {
-        width: 100%;
-        height: 100rem;
-
-        background-image: url('background.jpg'), url('background2.jpg');
-        background-position: top left, bottom -955px left;
-        background-repeat: no-repeat;
-        }
-
-        .parallax-layer.layer2 {
-        top: 20rem;
-
-        margin: auto;
-
-        width: 50%;
-
-        background-color: #ffffff;
-
-        border-radius: 10px;
-
-        padding: 20px;
-
-        width: 75vh;
-
-        height: 125vh;
-
-        box-shadow: 0px 0px 10px #888;
-
-        }
-
-        h1 {font-size: 40px;}
-        h2 {text-align: left;font-size: 20px;}
-        p {text-align: left;font-size: 15px;}
-        a {float: left;font-size: 15px;}
-        
-        .fadedimg {
-        opacity: 0.05;
-        }
-
-</style>
-
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="icon2.png">
-    <title> Just Listen </title>
+    <title>Just Listen</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        html, body { margin: 0; }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: #222;
+            background: #7ea6b3;
+        }
+
+        .page {
+            position: relative;
+            min-height: 100vh;
+            padding: 14vh 0 12vh;
+            overflow: hidden;
+        }
+
+        .bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        .bg::before, .bg::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 50%;
+            z-index: -1;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .bg::before { top: 0;    background-image: url('background.jpg');  background-position: center bottom; }
+        .bg::after  { bottom: 0; background-image: url('background2.jpg'); background-position: center top; }
+
+        .bg img { position: absolute; height: auto; }
+        .gear5     { left: 3%;  top: 52%; width: clamp(110px, 20vw, 320px); }
+        .octopus   { right: 6%; top: 32%; width: clamp(70px, 11vw, 160px); }
+        .sacrifice { right: 4%; top: 6%;  width: clamp(110px, 16vw, 260px); opacity: 0.05; }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: min(92%, 700px);
+            margin: 0 auto;
+            padding: clamp(18px, 4vw, 32px);
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #888;
+        }
+
+        .card img { max-width: 100%; height: auto; }
+
+        .header-img { display: block; margin: 0 auto; width: min(350px, 100%); }
+
+        .showcase {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            justify-items: center;
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .headshot {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            display: block;
+            width: min(256px, 100%);
+            aspect-ratio: 256 / 356;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .badge { width: min(120px, 100%); }
+        .badge-cka { grid-column: 1; grid-row: 1; }
+        .badge-saa { grid-column: 1; grid-row: 2; }
+        .badge-tfa { grid-column: 3; grid-row: 1; }
+        .badge-ace { grid-column: 3; grid-row: 2; }
+
+        @media (max-width: 600px) {
+            .showcase { grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+            .headshot { grid-column: 1 / -1; grid-row: 1; }
+            .badge-cka { grid-column: 1; grid-row: 2; }
+            .badge-saa { grid-column: 2; grid-row: 2; }
+            .badge-tfa { grid-column: 3; grid-row: 2; }
+            .badge-ace { grid-column: 4; grid-row: 2; }
+        }
+
+        h1 { font-size: clamp(28px, 6vw, 40px); text-align: center; margin: 0.5rem 0 1rem; }
+        h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+        p  { font-size: 1rem; line-height: 1.6; }
+
+        .links a {
+            display: block;
+            padding: 0.35rem 0;
+            font-size: 1rem;
+        }
+    </style>
 </head>
 
 <body>
-    <div class="parallax">
-        <div class="parallax-layer layer1">
-            <img src="gear5.gif" alt="luffy" style="position:relative; right:500px; top:900px;">
-            <img src="sacrifice.gif" alt="brand" class="fadedimg" style="position:relative; left:620px; bottom:60px;">
-            <img src="octopus.gif" alt="octopus" style="position:relative; left:300px; top:600px;">
+    <div class="page">
+
+        <div class="bg" id="bg">
+            <img class="gear5" src="gear5.gif" alt="luffy">
+            <img class="sacrifice" src="sacrifice.gif" alt="brand">
+            <img class="octopus" src="octopus.gif" alt="octopus">
         </div>
-        <div class="parallax-layer layer2">
-            <img src="header.jpg" alt="Heading" style="width:350px;height:87.5px;">
+
+        <main class="card">
+            <img class="header-img" src="header.jpg" alt="Heading">
             <h1>Heya</h1>
 
-            <h2> About Me</h2>
-        
+            <h2>About Me</h2>
             <p>I'm a cloud/platform engineer that enjoys infrastructure and automation with years of experience in AWS, along with some experience but less so in both Azure and GCP.</p>
-                
             <p>Some specific tech I've touched includes Docker, Kubernetes, Redshift, Lambda, GitLab, GitHub Actions, EntraID/AzureAD, CloudFormation, Terraform and obviously other less buzzwordy necessities.</p>
-
             <p>Most importantly, like to both create and learn.</p>
-            <img src="headshot1.jpg" alt="Heading" style="width:256px;height:356px;" class="center">
-            <br>
-        
-            <h2> Links </h2>
-            <a href="https://uk.linkedin.com/in/jordan-layne-60745b175">LinkedIn</a>
-            <br>
-            <a href="https://medium.com/@jordan.s.layne">Medium</a>
-            <br>
-            <a href="https://github.com/Jslsn">Personal GitHub</a>
-            <br>
-            <a href="https://www.credly.com/users/jodan-layne">Credly</a>
-            <br>
-            <a href="https://www.youtube.com/@livinlayme9858/featured">Youtube(Nothing work related)</a>
-            <br>
-            <a href="https://www.goodreads.com/user/show/116790759-jordan-layne">GoodReads(Nothing work-related)</a>    
-        </div>
+
+            <div class="showcase">
+                <img class="headshot" src="headshot1.jpg" alt="Headshot">
+                <img class="badge badge-cka" src="cka.png" alt="Certified Kubernetes Administrator">
+                <img class="badge badge-saa" src="saa.png" alt="AWS Certified Solutions Architect Associate">
+                <img class="badge badge-tfa" src="tfa.png" alt="HashiCorp Certified Terraform Associate">
+                <img class="badge badge-ace" src="ace.png" alt="Google Cloud Certified Associate Cloud Engineer">
+            </div>
+
+            <h2>Links</h2>
+            <div class="links">
+                <a href="https://uk.linkedin.com/in/jordan-layne-60745b175">LinkedIn</a>
+                <a href="https://medium.com/@jordan.s.layne">Medium</a>
+                <a href="https://github.com/Jslsn">Personal GitHub</a>
+                <a href="https://www.youtube.com/@livinlayme9858/featured">YouTube (Nothing work related)</a>
+                <a href="https://www.goodreads.com/user/show/116790759-jordan-layne">GoodReads (Nothing work related)</a>
+            </div>
+        </main>
+
+
     </div>
 
+    <script>
+        (function () {
+            var bg = document.getElementById('bg');
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            var ticking = false;
+            function update() {
+                bg.style.transform = 'translate3d(0,' + (window.scrollY * 0.5) + 'px,0)';
+                ticking = false;
+            }
+            window.addEventListener('scroll', function () {
+                if (!ticking) { requestAnimationFrame(update); ticking = true; }
+            }, { passive: true });
+            update();
+        })();
+    </script>
 </body>
+</html>
+
